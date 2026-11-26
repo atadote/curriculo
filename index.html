@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Teixeira · Estoque, dados e TI</title>
+<meta name="description" content="Planejamento de estoque, análise de dados e tecnologia da informação.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="hero">
+  <h1>Gabriel de Paula Teixeira</h1>
+  <p>Planejamento de estoque, análise de dados e tecnologia da informação. Jaú – SP.</p>
+  <div class="pills"><span>Excel avançado</span><span>Controle de estoque</span><span>SQL / MySQL</span><span>FATEC Jaú · GTI</span></div>
+  <div class="cta">
+    <a class="btn whats" id="btn-whats" href="#" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+    <a class="btn mail" id="btn-mail" href="#">✉️ Enviar e-mail</a>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Seções">
+  <button role="tab" aria-selected="true" data-tab="forcas">Pontos fortes</button>
+  <button role="tab" aria-selected="false" data-tab="trilha">Trajetória</button>
+  <button role="tab" aria-selected="false" data-tab="demo">Teste: reposição</button>
+  <button role="tab" aria-selected="false" data-tab="sql">Projetos SQL</button>
+  <button role="tab" aria-selected="false" data-tab="git">Projeto completo no Git</button>
+</nav>
+
+<section id="forcas" class="panel" role="tabpanel">
+  <div class="switch" id="foco">
+    <button class="on" data-foco="prof">Profissionais</button>
+    <button data-foco="pess">Pessoais</button>
+  </div>
+  <div id="lista-fortes"></div>
+  <p class="note"></p>
+</section>
+
+<section id="trilha" class="panel" role="tabpanel" hidden>
+  <label for="exp">Escolha uma experiência</label>
+  <select id="exp"></select>
+  <h2 id="cargo"></h2>
+  <ul id="atividades"></ul>
+  <h3>Formação</h3>
+  <ul>
+    <li>FATEC Jaú: Tecnólogo em Gestão da Tecnologia da Informação (3º semestre, cursando)</li>
+    <li>SENAC Jaú: Técnico em Suporte e Manutenção de Informática (2019)</li>
+    <li>SESI Jaú: Ensino Médio (2017)</li>
+  </ul>
+</section>
+
+<section id="demo" class="panel" role="tabpanel" hidden>
+  <h2>Ponto de reposição de estoque</h2>
+  <p>Um cálculo do dia a dia do planejamento de estoque. Mexa nos valores:</p>
+  <div class="sliders">
+    <label>Consumo diário: <b id="v-consumo">40</b> un.<input type="range" id="consumo" min="1" max="200" value="40"></label>
+    <label>Prazo do fornecedor: <b id="v-prazo">7</b> dias<input type="range" id="prazo" min="1" max="60" value="7"></label>
+    <label>Estoque de segurança: <b id="v-seg">60</b> un.<input type="range" id="seg" min="0" max="500" value="60"></label>
+    <label>Estoque atual (un.)<input type="number" id="atual" min="0" max="10000" value="300"></label>
+  </div>
+  <div class="metrics">
+    <div><span class="big" id="r-ponto">0</span>ponto de reposição (un.)</div>
+    <div><span class="big" id="r-cob">0</span>dias de cobertura</div>
+  </div>
+  <p id="alerta" class="alerta" role="status"></p>
+  <p class="note">Fórmula: consumo diário × prazo de entrega + estoque de segurança.</p>
+</section>
+
+<section id="sql" class="panel" role="tabpanel" hidden>
+  <h2>Arquivos SQL para baixar</h2>
+  <article class="file">
+    <h3>Estrutura do banco <code>01_sakila_schema_pt_br.sql</code></h3>
+    <p>Cria o banco sakila_pt: tabelas, chaves primárias, chaves estrangeiras e regras como ON DELETE RESTRICT. Rode este primeiro.</p>
+    <a class="btn dl" href="assets/01_sakila_schema_pt_br.sql" download>Baixar (23 KB)</a>
+  </article>
+  <article class="file">
+    <h3>Dados do banco <code>02_sakila_dados_pt_br.sql</code></h3>
+    <p>Base de estudo com os dados do Sakila (locadora de filmes) em português: filmes, atores, clientes, pagamentos e mais. Rode depois da estrutura.</p>
+    <a class="btn dl" href="assets/02_sakila_dados_pt_br.sql" download>Baixar (4,7 MB)</a>
+  </article>
+  <article class="file">
+    <h3>Meu trabalho de CRUD <code>Sakila_Consulta.sql</code></h3>
+    <p>Quatro atividades: (1) INSERT e UPDATE encadeando categorias, atores, idiomas e filmes; (2) cadastro de funcionário via país, cidade e endereço; (3) consultas com WHERE, INNER JOIN, GROUP BY e agregações; (4) DELETE seguro, sempre conferindo com SELECT antes e depois.</p>
+    <a class="btn dl" href="assets/Sakila_Consulta.sql" download>Baixar (11 KB)</a>
+  </article>
+  <p class="note">Para praticar: execute o 01, depois o 02, e abra o Sakila_Consulta.sql no MySQL Workbench.</p>
+</section>
+
+<section id="git" class="panel" role="tabpanel" hidden>
+  <h2>Projeto completo no Git</h2>
+  <article class="file">
+    <h3>Prateleira</h3>
+    <p>Protótipo navegável de um sistema de inteligência de estoque. Ele importa uma planilha (XLSX) e monta uma matriz de reposição, que mostra o que comprar, quanto e quando. Nasceu da minha rotina em planejamento de estoque: transformar dados soltos em decisão.</p>
+    <a class="btn dl" href="https://atadote.github.io/Prateleira/" target="_blank" rel="noopener">Abrir o projeto no GitHub Pages</a>
+  </article>
+  <h3>Como foi feito: vibe coding com o Claude</h3>
+  <p>Através da Engenharia de Prompt e da Engenharia de requisitos criei o Prateleira da seguinte forma:</p>
+  <ol class="steps">
+    <li><b>Especificação.</b> Escrevi em um arquivo .md o que o produto deveria fazer, com todas as funcionalidades.</li>
+    <li><b>Protótipo.</b> O Claude gerou o sistema em HTML, CSS e JavaScript, num único arquivo.</li>
+    <li><b>Ajustes.</b> Testei, apontei o que estava errado ou estranho e pedi mudanças, até a interface ficar natural.</li>
+    <li><b>Documentação.</b> Pedi um manual do usuário e um manual do sistema, para qualquer pessoa usar e manter o código.</li>
+    <li><b>Publicação.</b> Subi o arquivo no GitHub e ativei o GitHub Pages, que deixa o projeto online com um link.</li>
+  </ol>
+  <p class="note">A IA acelera a escrita do código, mas a ideia, a regra de negócio e a revisão continuam sendo minhas.</p>
+</section>
+
+<footer>Gabriel de Paula Teixeira · Jaú – SP</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

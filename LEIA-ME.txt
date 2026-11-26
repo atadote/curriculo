@@ -1,0 +1,2 @@
+Suba TODO o conteudo desta pasta (index.html, style.css, script.js e a pasta assets) na raiz do repositorio do GitHub.
+Depois: Settings > Pages > Source: Deploy from a branch > main / (root) > Save.
